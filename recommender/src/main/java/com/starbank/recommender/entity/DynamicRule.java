@@ -34,4 +34,9 @@ public class DynamicRule {
     public void setProductText(String productText) { this.productText = productText; }
     public String getRuleJson() { return ruleJson; }
     public void setRuleJson(String ruleJson) { this.ruleJson = ruleJson; }
+    @Column(name = "counter", nullable = false)
+    private Long counter = 0L;
+
+    public Long getCounter() { return counter; }
+    public void setCounter(Long counter) { this.counter = counter; }
 }
