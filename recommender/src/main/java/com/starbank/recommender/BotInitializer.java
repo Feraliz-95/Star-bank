@@ -18,6 +18,12 @@ public class BotInitializer {
     @Bean
     public TelegramBotsApi telegramBotsApi() throws TelegramApiException {
         TelegramBotsApi api = new TelegramBotsApi(DefaultBotSession.class);
+
+        // Регистрируем бота только при наличии токена:
+        if (bot.getBotToken() == null || bot.getBotToken().isBlank()) {
+            return api;
+        }
+
         api.registerBot(bot);
         return api;
     }

@@ -29,12 +29,14 @@ public class RecommendationBot extends TelegramLongPollingBot {
 
     @Override
     public String getBotUsername() {
-        return System.getenv("BOT_NAME");
+        String name = System.getenv("BOT_NAME");
+        return (name == null || name.isBlank()) ? "starbank-recommender-bot" : name;
     }
 
     @Override
     public String getBotToken() {
-        return System.getenv("TELEGRAM_BOT_TOKEN");
+        String token = System.getenv("TELEGRAM_BOT_TOKEN");
+        return (token == null || token.isBlank()) ? "" : token;
     }
 
     @Override
