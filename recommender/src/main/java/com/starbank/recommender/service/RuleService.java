@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.starbank.recommender.dto.DynamicRuleDto;
 import com.starbank.recommender.dto.QueryJson;
+import com.starbank.recommender.dto.RuleStatsDto;
 import com.starbank.recommender.entity.DynamicRule;
 import com.starbank.recommender.repository.rules.DynamicRuleRepository;
 import org.springframework.stereotype.Service;
@@ -39,6 +40,19 @@ public class RuleService {
 
     public List<DynamicRuleDto> getAll() {
         return repository.findAll().stream().map(this::toDto).toList();
+    }
+
+    @Transactional
+    public void incrementCounter(String ruleId) {
+        repository.incrementCounter(UUID.fromString(ruleId));
+    }
+
+    public List<RuleStatsDto> getStats() {
+        return repository.findAllIdAndCounter().stream()
+                .map(row -> new RuleStatsDto(
+                        ((UUID) row[0]).toString(),
+                        ((Number) row[1]).longValue()))
+                .toList();
     }
 
     @Transactional
