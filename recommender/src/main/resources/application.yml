@@ -1,13 +1,22 @@
 spring:
+  application:
+    name: recommender
+
   datasource:
-    url: jdbc:h2:file:C:/Users/anana/Downloads/transaction.mv/transaction
-    driver-class-name: org.h2.Driver
-    username: ""
-    password: ""
-  datasource-rules:
     url: jdbc:postgresql://localhost:5432/starbank
     username: postgres
     password: postgres
+    driver-class-name: org.postgresql.Driver
 
+  h2-transactions:
+    url: jdbc:h2:C:\Users\anana\Downloads\transaction.mv\transaction
+    username: ""
+    password: ""
+    driver-class-name: org.h2.Driver
   jpa:
+    hibernate:
+      ddl-auto: none
     open-in-view: false
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-rules.yaml

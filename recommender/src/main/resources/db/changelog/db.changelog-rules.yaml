@@ -32,3 +32,16 @@ databaseChangeLog:
                   type: TEXT
                   constraints:
                     nullable: false
+  - changeSet:
+      id: 2-add-counter-to-dynamic-rules
+      author: your-team
+      changes:
+        - addColumn:
+            tableName: dynamic_rules
+            columns:
+              - column:
+                  name: counter
+                  type: BIGINT
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false

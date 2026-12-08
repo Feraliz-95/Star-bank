@@ -32,7 +32,7 @@ public class RecommendationService {
     public UserRecommendationsDto getRecommendations(UUID userId) {
         Map<String, RecommendationDto> byProduct = new LinkedHashMap<>();
 
-        // 1. Статические правила — как раньше
+        // 1. Статические правила
         ruleSets.stream()
                 .map(rule -> rule.apply(userId))
                 .flatMap(Optional::stream)
@@ -43,6 +43,7 @@ public class RecommendationService {
             if (evaluator.evaluate(userId, rule.rule())) {
                 byProduct.putIfAbsent(rule.productId(),
                         new RecommendationDto(rule.productId(), rule.productName(), rule.productText()));
+                ruleService.incrementCounter(rule.id()); // <- новая строка
             }
         }
 
