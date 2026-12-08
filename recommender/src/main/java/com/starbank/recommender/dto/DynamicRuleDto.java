@@ -10,4 +10,5 @@ public record DynamicRuleDto(
         @JsonProperty("product_name") String productName,
         @JsonProperty("product_id") String productId,
         @JsonProperty("product_text") String productText,
-        List<QueryJson> rule) {}
+        List<QueryJson> rule) {
+}

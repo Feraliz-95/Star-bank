@@ -17,17 +17,17 @@ public class DynamicRuleEvaluator {
         this.repository = repository;
     }
 
-    /** Правило выполняется, когда все запросы вернули true (с учётом negate). */
+    /**
+     * Правило выполняется, когда все запросы вернули true (с учётом negate).
+     */
     public boolean evaluate(UUID userId, List<QueryJson> queries) {
         return queries.stream().allMatch(q -> evaluateQuery(userId, q) != q.negate());
     }
 
     private boolean evaluateQuery(UUID userId, QueryJson q) {
         return switch (q.query()) {
-            case "USER_OF" ->
-                    repository.countTransactionsByProductType(userId, q.arguments().get(0)) > 0;
-            case "ACTIVE_USER_OF" ->
-                    repository.countTransactionsByProductType(userId, q.arguments().get(0)) >= 5;
+            case "USER_OF" -> repository.countTransactionsByProductType(userId, q.arguments().get(0)) > 0;
+            case "ACTIVE_USER_OF" -> repository.countTransactionsByProductType(userId, q.arguments().get(0)) >= 5;
             case "TRANSACTION_SUM_COMPARE" -> compare(
                     repository.sumByTypeAndOperation(userId, q.arguments().get(0), q.arguments().get(1)),
                     q.arguments().get(2),

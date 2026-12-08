@@ -12,6 +12,7 @@ import java.util.UUID;
 
 public interface DynamicRuleRepository extends JpaRepository<DynamicRule, UUID> {
     Optional<DynamicRule> findByProductId(String productId);
+
     void deleteByProductId(String productId);
 
 

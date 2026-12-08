@@ -1,4 +1,5 @@
 package com.starbank.recommender.repository;
+
 import com.github.benmanes.caffeine.cache.Cache;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -10,12 +11,25 @@ import java.util.UUID;
 @Repository
 public class RecommendationsRepository {
 
+    private static final String COUNT_BY_TYPE = """
+            SELECT COUNT(*)
+            FROM transactions t
+            JOIN products p ON t.product_id = p.id
+            WHERE t.user_id = ? AND p.type = ?
+            """;
+    private static final String SUM_BY_TYPE_AND_OPERATION = """
+            SELECT COALESCE(SUM(t.amount), 0)
+            FROM transactions t
+            JOIN products p ON t.product_id = p.id
+            WHERE t.user_id = ? AND p.type = ? AND t.type = ?
+            """;
     private final JdbcTemplate jdbcTemplate;
     private final Cache<String, Integer> userOfCache;
     private final Cache<String, Integer> sumByTypeCache;
 
     /**
      * Конструктор с явным указанием бина.
+     *
      * @Qualifier("transactionsJdbcTemplate") ссылается на бин, созданный в DataSourceConfig.java
      */
     public RecommendationsRepository(
@@ -26,20 +40,6 @@ public class RecommendationsRepository {
         this.userOfCache = userOfCache;
         this.sumByTypeCache = sumByTypeCache;
     }
-
-    private static final String COUNT_BY_TYPE = """
-            SELECT COUNT(*)
-            FROM transactions t
-            JOIN products p ON t.product_id = p.id
-            WHERE t.user_id = ? AND p.type = ?
-            """;
-
-    private static final String SUM_BY_TYPE_AND_OPERATION = """
-            SELECT COALESCE(SUM(t.amount), 0)
-            FROM transactions t
-            JOIN products p ON t.product_id = p.id
-            WHERE t.user_id = ? AND p.type = ? AND t.type = ?
-            """;
 
     /**
      * Использует ли пользователь хотя бы один продукт заданного типа (для USER_OF, с кешем).
@@ -67,6 +67,7 @@ public class RecommendationsRepository {
                         (rs, i) -> UUID.fromString(rs.getString(1)), username)
                 .stream().findFirst();
     }
+
     /**
      * Сколько транзакций пользователь сделал по продуктам типа X (для USER_OF и ACTIVE_USER_OF).
      */

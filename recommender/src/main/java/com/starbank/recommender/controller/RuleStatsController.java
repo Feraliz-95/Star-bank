@@ -1,5 +1,5 @@
 package com.starbank.recommender.controller;
-import com.starbank.recommender.dto.DynamicRuleDto;
+
 import com.starbank.recommender.dto.RuleStatsDto;
 import com.starbank.recommender.service.RuleService;
 import org.springframework.web.bind.annotation.GetMapping;

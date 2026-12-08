@@ -71,7 +71,8 @@ public class RuleService {
     private DynamicRuleDto toDto(DynamicRule entity) {
         try {
             List<QueryJson> rule = objectMapper.readValue(
-                    entity.getRuleJson(), new TypeReference<List<QueryJson>>() {});
+                    entity.getRuleJson(), new TypeReference<List<QueryJson>>() {
+                    });
             return new DynamicRuleDto(
                     entity.getId().toString(),
                     entity.getProductName(),
