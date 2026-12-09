@@ -24,19 +24,50 @@ public class DynamicRule {
 
     @Column(name = "rule_json", nullable = false, columnDefinition = "TEXT")
     private String ruleJson;
-
-    public UUID getId() { return id; }
-    public String getProductName() { return productName; }
-    public void setProductName(String productName) { this.productName = productName; }
-    public String getProductId() { return productId; }
-    public void setProductId(String productId) { this.productId = productId; }
-    public String getProductText() { return productText; }
-    public void setProductText(String productText) { this.productText = productText; }
-    public String getRuleJson() { return ruleJson; }
-    public void setRuleJson(String ruleJson) { this.ruleJson = ruleJson; }
     @Column(name = "counter", nullable = false)
     private Long counter = 0L;
 
-    public Long getCounter() { return counter; }
-    public void setCounter(Long counter) { this.counter = counter; }
+    public UUID getId() {
+        return id;
+    }
+
+    public String getProductName() {
+        return productName;
+    }
+
+    public void setProductName(String productName) {
+        this.productName = productName;
+    }
+
+    public String getProductId() {
+        return productId;
+    }
+
+    public void setProductId(String productId) {
+        this.productId = productId;
+    }
+
+    public String getProductText() {
+        return productText;
+    }
+
+    public void setProductText(String productText) {
+        this.productText = productText;
+    }
+
+    public String getRuleJson() {
+        return ruleJson;
+    }
+
+    public void setRuleJson(String ruleJson) {
+        this.ruleJson = ruleJson;
+    }
+
+    public Long getCounter() {
+        return counter;
+    }
+
+    public void setCounter(Long counter) {
+        this.counter = counter;
+    }
 }
